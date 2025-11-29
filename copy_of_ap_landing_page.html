@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AP Physics & AP Chemistry • Free Masterclass</title>
+<style>
+  :root{--blue:#1d4ed8;--red:#ef4444;--bg:#f7fafc;--card:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:#0f172a}
+  .container{max-width:720px;margin:0 auto;padding:18px}
+  header{background:linear-gradient(180deg,var(--blue),#3b82f6);color:#fff;padding:22px;border-radius:12px}
+  header h1{margin:0;font-size:20px;line-height:1.1}
+  header p{margin:8px 0 0;font-size:14px;opacity:.95}
+  .cta{display:inline-block;margin-top:12px;padding:10px 16px;background:var(--red);color:#fff;border-radius:10px;text-decoration:none;font-weight:600}
+  .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,.06);margin-top:14px}
+  h2{font-size:16px;color:var(--blue);margin:0 0 10px}
+  p{margin:0 0 10px;font-size:14px}
+  ul{margin:0 0 12px;padding-left:18px}
+  li{margin-bottom:8px;font-size:14px}
+  form{display:flex;flex-direction:column;gap:10px}
+  input,select,button,textarea{font-size:14px;padding:12px;border-radius:10px;border:1px solid #e6eef8}
+  button{background:var(--red);color:#fff;border:none;font-weight:700}
+  .muted{color:#475569;font-size:13px}
+  .row{display:flex;gap:10px}
+  @media(min-width:720px){header h1{font-size:24px} .container{padding:28px}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Your Child Deserves a 5 in AP Physics & AP Chemistry</h1>
+      <p>Free 1‑Week Masterclass • IIT-qualified instructors • Limited seats</p>
+      <a href="#signup" class="cta" id="ctaButton">Book FREE Class</a>
+    </header>
+
+    <div class="card">
+      <h2>Why This Works</h2>
+      <p class="muted">AP courses move fast — school lessons alone are rarely enough. Our focused coaching fills concept gaps, builds problem-solving speed and boosts scores.</p>
+      <ul>
+        <li>Live interactive classes (small batches)</li>
+        <li>Weekly diagnostics + personalised plan</li>
+        <li>WhatsApp doubt support for the week</li>
+        <li>Formula sheets, cheat-sheets & strategy toolkit</li>
+      </ul>
+      <p class="muted">Proven results: <strong>4,800+</strong> students improved 20–40% in 6–8 weeks across San Diego, Bay Area, NJ, Dallas & Seattle.</p>
+    </div>
+
+    <div class="card" id="signup">
+      <h2>Sign Up — Free 1‑Week AP Masterclass (Worth $99)</h2>
+      <p class="muted">Enter details below. Seats are limited — reserve now.</p>
+      <form id="leadForm" method="POST" action="https://script.google.com/macros/s/AKfycbwI_g5SOQXncKNXSD_GDthe_LdpkBw1Zm1pfgzcT4ph14REqgQ0eL-M-SV1mz1hKXtF4w/exec">
+        <div class="row">
+          <input type="text" id="studentName" name="Student Name" placeholder="Student's Name" required />
+          <input type="text" id="grade" name="Grade" placeholder="Grade (e.g. 10, 11, 12)" required />
+        </div>
+        <div class="row">
+          <input type="email" id="email" name="Parent Email" placeholder="Parent's Email" required />
+          <input type="tel" id="phone" name="WhatsApp Number" placeholder="WhatsApp Number with country code" required />
+        </div>
+        <select id="course" name="AP Course Interested" required>
+          <option value="">Select AP Course</option>
+          <option value="AP Physics 1">AP Physics 1</option>
+          <option value="AP Physics C">AP Physics C</option>
+          <option value="AP Chemistry">AP Chemistry</option>
+          <option value="Both Physics & Chemistry">Both Physics & Chemistry</option>
+        </select>
+        <input type="text" id="timezone" name="City / Time Zone" placeholder="City / Time Zone (e.g. PST, EST, CST)" />
+        <textarea id="notes" name="Notes" placeholder="Anything we should know? (optional)" rows="3"></textarea>
+        <button type="submit">Reserve My Free AP Week</button>
+        <p class="muted" id="formStatus" style="margin-top:6px;display:none;"></p>
+      </form>
+      <p class="muted" style="margin-top:10px">We will contact you within 6 hours. No spam — cancel anytime.</p>
+    </div>
+
+    <div class="card">
+      <h2>What You Get in the Free Week</h2>
+      <ul>
+        <li>3 Live AP Classes</li>
+        <li>1 Diagnostic Test + Personalised Plan</li>
+        <li>Formula sheets & exam strategy</li>
+        <li>WhatsApp doubt support for 7 days</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Trusted Locations</h2>
+      <p class="muted">San Diego • Bay Area • Edison (NJ) • Dallas • Seattle — Indian families trust our AP program across these cities.</p>
+    </div>
+
+    <footer style="text-align:center;margin:18px 0 60px;font-size:13px;color:#64748b">
+      © Genius Labs • IIT Kanpur Faculty • Results-driven AP Coaching
+    </footer>
+  </div>
+
+<script>
+(function(){
+  // Smooth scroll when CTA clicked
+  const cta = document.getElementById('ctaButton');
+  if (cta) {
+    cta.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.getElementById('signup');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // Native lead form handler (no Google Form)
+  const leadForm = document.getElementById('leadForm');
+  const statusEl = document.getElementById('formStatus');
+
+  if (!leadForm) {
+    console.warn('No leadForm found on page.');
+    return;
+  }
+
+  leadForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    if (statusEl) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'Submitting...';
+      statusEl.style.color = '#64748b';
+    }
+
+    const endpoint = leadForm.action;
+    const formData = new FormData(leadForm);
+
+    fetch(endpoint, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (response) {
+        if (response.ok) {
+          leadForm.reset();
+          if (statusEl) {
+            statusEl.textContent = 'Thanks! Your seat is reserved. Please check your email in a few minutes.';
+            statusEl.style.color = '#16a34a';
+          }
+        } else {
+          return response.json().then(function (data) {
+            throw new Error((data && (data.error || data.message)) || 'Submission failed');
+          });
+        }
+      })
+      .catch(function (err) {
+        console.error('Form submission error', err);
+        if (statusEl) {
+          statusEl.textContent = 'Submission failed. Please try again or WhatsApp us directly.';
+          statusEl.style.color = '#b91c1c';
+        }
+        alert('Submission failed. Please try again or contact us directly.');
+      });
+  });
+})();
+</script>
+</body>
+</html>
